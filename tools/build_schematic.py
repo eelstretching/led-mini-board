@@ -159,7 +159,7 @@ for lib, name in [('Device', 'R'), ('Device', 'C'), ('Device', 'C_Polarized'), (
                   ('Device', 'Crystal_GND24'),
                   ('power', 'GND'), ('power', '+3V3'), ('power', 'PWR_FLAG'),
                   ('Connector_Generic', 'Conn_01x03'), ('Connector_Generic', 'Conn_01x08'),
-                  ('Connector', 'Screw_Terminal_01x02'), ('Connector', 'Screw_Terminal_01x03'),
+                  ('Connector', 'Screw_Terminal_01x02'), ('Connector', 'Barrel_Jack'), ('Connector', 'Screw_Terminal_01x03'),
                   ('Connector', 'USB_C_Receptacle_USB2.0_16P'),
                   ('Connector_Generic_MountingPin', 'Conn_01x04_MountingPin'),
                   ('Regulator_Switching', 'AP63203WU'), ('Regulator_Linear', 'HT75xx-1-SOT89'),
@@ -311,15 +311,22 @@ sh = Sheet('/' + ROOT)
 # ======================================================================================
 X0, Y0 = 25.4, 30.48
 sh.text('Power in: 5 V or 12 V for the strips (4.5-15 V)', (X0, Y0), size=2.54)
-J1 = sh.symbol('Connector:Screw_Terminal_01x02', SYM['Connector:Screw_Terminal_01x02'], 'J1', 'POWER IN',
-               (X0 + 5.08, Y0 + 15.24), mirror='y',
+J1 = sh.symbol('Connector:Screw_Terminal_01x02', SYM['Connector:Screw_Terminal_01x02'], 'J10', 'SCREW IN',
+               (X0 + 5.08, Y0 + 15.24), mirror='y', dnp=True,
                fields=part('WJ2EDGRC-5.08-02P-14-00A', 'C3697', 'KANGNEX',
-                           'Power in: 5.08 mm pluggable terminal block header, right angle (plug: WJ2EDGK-5.08-02P, '
-                           'C71370), 15 A, takes 14 AWG',
+                           'Optional power in, not fitted: 5.08 mm pluggable terminal block header, right angle '
+                           '(plug: WJ2EDGK-5.08-02P, C71370), 15 A, 14 AWG, in parallel with the barrel jack',
                            'Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal'),
                ref_at=(X0 - 2.54, Y0 + 10.16), val_at=(X0 - 2.54, Y0 + 12.7))
 # VIN rail along y = Y0+15.24
 vy = J1[1][1]
+BJ = sh.symbol('Connector:Barrel_Jack', SYM['Connector:Barrel_Jack'], 'J1', 'POWER IN', (X0 - 2.54, vy + 22.86),
+               fields=part('PJ-063AH', 'C2928097', 'CUI Devices',
+                           'Power in: 5.5 x 2.1 mm barrel jack, centre positive, 24 V 8 A, through hole: '
+                           'takes a stock 5 V or 12 V wall supply',
+                           'Connector_BarrelJack:BarrelJack_CUI_PJ-063AH_Horizontal'),
+               ref_at=(X0 - 7.62, vy + 15.24), val_at=(X0 - 7.62, vy + 30.48))
+stub(sh, BJ, 1, 'VIN'); stub(sh, BJ, 2, 'GND')
 xs = [J1[1][0], X0 + 15.24, X0 + 25.4, X0 + 35.56, X0 + 45.72, X0 + 55.88]
 sh.wire(*[(x, vy) for x in xs])
 for x in xs[1:-1]:

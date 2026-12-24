@@ -21,6 +21,7 @@ Status: **schematic done (ERC clean), waiting for review before layout.** No PCB
 | MCU | RP2350A (QFN-60), 16 MB W25Q128JV flash, 12 MHz crystal, the RP2350's own 1.1 V regulator (3.3 uH Abracon inductor, as Raspberry Pi specifies) |
 | Radio | RM2 (CYW43439 WiFi + Bluetooth), hand-soldered like on the processor board |
 | USB | USB-C (HRO TYPE-C-31-M-12, the processor board's), 5.1k CC pull-downs, 27R series on D+/D- |
+| Power in | 5.5 x 2.1 mm barrel jack (centre positive) for a stock wall supply; footprint for a screw terminal beside it, not fitted |
 | Outputs | 4 x 3-pin pluggable terminal blocks: V+, DATA, GND |
 | Level shifter | 74AHCT125 on 5 V, fed by GPIO0-3, 33R series per output |
 | Protection | 3.3 A PTC per output, SMBJ15A TVS on the input, Schottky diodes keeping USB and VIN apart |
@@ -49,7 +50,10 @@ the extra flash (OTA, for example).
 
 ## Power
 
-One input, **J1, 5 V or 12 V** (4.5-15 V), from a supply big enough for the strips.
+One input, **5 V or 12 V** (4.5-15 V): **J1, a 5.5 x 2.1 mm barrel jack** (centre positive, the
+standard for wall supplies), so a stock 5 V or 12 V brick plugs straight in. **J10** is a footprint
+for a 5.08 mm pluggable terminal block wired in parallel, not fitted, for the day a prop needs a
+big supply and 14 AWG. Use one or the other, not both.
 
 - **The strips get VIN directly.** Each output's V+ is VIN through its own 3.3 A PTC fuse, so 5 V
   pixels need a 5 V supply and 12 V pixels a 12 V one. Nothing on the board converts it.
@@ -69,26 +73,28 @@ One input, **J1, 5 V or 12 V** (4.5-15 V), from a supply big enough for the stri
 
 - **3.3 A per output** (the PTC's hold current; it trips at about twice that and resets when it
   cools). The 3.81 mm terminal blocks are rated 8 A.
-- **10 A for the whole board**, through J1 (5.08 mm pluggable block, 15 A, takes 14 AWG).
+- **8 A for the whole board** through the barrel jack (CUI PJ-063AH, rated 24 V 8 A); in practice
+  the wall supply's rating is the limit. Fit J10 instead for up to 10 A.
 
 What that means in pixels: a 5 V WS2812-type pixel draws up to about 60 mA at full white, so one
-output carries about 55 pixels at full white, or 550 at a tenth of that. Four outputs and 2,000
-pixels works out to about 6.5 mA per pixel on average, roughly 11% of full white, which is about
-where the show's calm, warm scenes sit. A white-heavy scene at full brightness on 2,000 pixels
-would want 120 A, which no small board carries; keep the brightness cap in firmware. 12 V strips
-draw a third of the current for the same light, so the same limits go much further.
+output carries about 55 pixels at full white, or 550 at a tenth of that. A typical 5 V 4 A wall
+supply runs a glass tree or a model house with lots of room to spare; at the board's 8 A, 2,000
+pixels average 4 mA each, about 7% of full white. A white-heavy scene at full brightness on 2,000
+pixels would want 120 A, which no small board carries, so keep a brightness cap in firmware sized
+to the supply. 12 V strips draw about a third of the current for the same light.
 
 A reversed supply shorts through the TVS into the supply's own current limit; the logic is
 protected by its diodes. The strips themselves won't like a reversed supply, so keyed plugs help.
 
 ## Connectors
 
-All the field wiring is screw-down pluggable terminal blocks: no crimp tool, takes ferrules, and the
+Power comes in on a barrel jack. The LED wiring is screw-down pluggable terminal blocks: no crimp tool, takes ferrules, and the
 plug comes off so a prop can be unplugged from its board.
 
 | Ref | What | Header (on the board) | Plug (on the wire) |
 |---|---|---|---|
-| J1 | Power in: 1 = +V, 2 = GND | KANGNEX WJ2EDGRC-5.08-02P (LCSC C3697) | WJ2EDGK-5.08-02P (C71370), 14 AWG |
+| J1 | Power in: barrel jack, centre = +V | CUI PJ-063AH (LCSC C2928097), 5.5 x 2.1 mm | any 5.5 x 2.1 mm wall supply |
+| J10 | Power in, not fitted: 1 = +V, 2 = GND | KANGNEX WJ2EDGRC-5.08-02P (LCSC C3697) | WJ2EDGK-5.08-02P (C71370), 14 AWG |
 | J3-J6 | OUT1-OUT4: 1 = V+, 2 = DATA, 3 = GND | KANGNEX WJ15EDGRC-3.81-03P (C8406) | WJ15EDGK-3.81-03P (C8413), 16-26 AWG |
 | J2 | USB-C | HRO TYPE-C-31-M-12 (C165948) | |
 | J7 | STEMMA QT / Qwiic: GND, 3V3, SDA, SCL | JST SM04B-SRSS-TB (C160404) | ready-made Qwiic cables |
@@ -100,7 +106,7 @@ plug comes off so a prop can be unplugged from its board.
 From one end to the other, roughly 40 x 70 mm, two layers, everything on top for JLC assembly
 except the RM2:
 
-1. USB-C, J1 and the input protection, with the 3.3 V buck and the 5 V LDO behind them.
+1. USB-C, the barrel jack and the input protection, with the 3.3 V buck and the 5 V LDO behind them.
 2. The RP2350A, flash and crystal in the middle, with the 74AHCT125 just off to one side so the USB
    pair gets a short, straight run. Two outputs (with their PTCs) along each long edge.
 3. The RM2 at the far end, its antenna hanging over the board edge with no copper under it.
