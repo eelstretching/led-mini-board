@@ -584,8 +584,8 @@ for n, net in ((1, 'SWCLK'), (2, 'GND'), (3, 'SWDIO')):
 RX, RY = 431.8, 251.46
 sh.text('RM2 radio on the Pico 2 W\'s pins', (RX - 22.86, RY - 30.48), size=2.54)
 U4 = sh.symbol(RM2[1], RM2, 'U4', 'RM2', (RX, RY),
-               fields={'manufacturer': 'Raspberry Pi', 'manufacturer_pn': 'SC1169 (RMC20452T)',
-                       'Description': 'Raspberry Pi RM2 (CYW43439 WiFi + Bluetooth). Not at LCSC: buy and hand-solder'},
+               fields={'manufacturer': 'Raspberry Pi', 'manufacturer_pn': 'SC1169 (RMC20452T)', 'LCSC': 'C49451547',
+                       'Description': 'Raspberry Pi RM2 (CYW43439 WiFi + Bluetooth), LCSC C49451547'},
                ref_at=(RX + 2.54, RY - 20.32), val_at=(RX + 2.54, RY - 22.86))
 for n, net in {'12': 'WL_ON', '13': 'WL_ON', '9': 'WL_CS', '3': 'WL_CLK', '5': 'WL_DATA',
                '14': '+3V3', '16': '+3V3', '2': 'NC', '19': 'NC', '20': 'NC', '17': 'NC', '18': 'NC'}.items():

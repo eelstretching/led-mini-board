@@ -19,7 +19,7 @@ Status: **schematic done (ERC clean), waiting for review before layout.** No PCB
 | Block | Parts |
 |---|---|
 | MCU | RP2350A (QFN-60), 16 MB W25Q128JV flash, 12 MHz crystal, the RP2350's own 1.1 V regulator (3.3 uH Abracon inductor, as Raspberry Pi specifies) |
-| Radio | RM2 (CYW43439 WiFi + Bluetooth), hand-soldered like on the processor board |
+| Radio | RM2 (CYW43439 WiFi + Bluetooth), LCSC C49451547 |
 | USB | USB-C (HRO TYPE-C-31-M-12, the processor board's), 5.1k CC pull-downs, 27R series on D+/D- |
 | Power in | 5.5 x 2.1 mm barrel jack (centre positive) for a stock wall supply; footprint for a screw terminal beside it, not fitted |
 | Outputs | 4 x 3-pin pluggable terminal blocks: V+, DATA, GND |
@@ -103,8 +103,7 @@ plug comes off so a prop can be unplugged from its board.
 
 ## Planned layout
 
-From one end to the other, roughly 40 x 70 mm, two layers, everything on top for JLC assembly
-except the RM2:
+From one end to the other, roughly 40 x 70 mm, two layers, everything on top for JLC assembly:
 
 1. USB-C, the barrel jack and the input protection, with the 3.3 V buck and the 5 V LDO behind them.
 2. The RP2350A, flash and crystal in the middle, with the 74AHCT125 just off to one side so the USB

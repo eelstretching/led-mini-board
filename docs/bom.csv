@@ -36,7 +36,7 @@
 "U1","RP2350A","Package_DFN_QFN:QFN-60-1EP_7x7mm_P0.4mm_EP3.4x3.4mm","C42411118","RP2350A","1",""
 "U2","AP63203WU","Package_TO_SOT_SMD:TSOT-23-6","C780769","AP63203WU-7","1",""
 "U3","HT7550S","Package_TO_SOT_SMD:SOT-23","C347217","HT7550S","1",""
-"U4","RM2","led-mini-board:RPi_RM2","","SC1169 (RMC20452T)","1",""
+"U4","RM2","led-mini-board:RPi_RM2","C49451547","SC1169 (RMC20452T)","1",""
 "U5","74AHCT125","Package_SO:TSSOP-14_4.4x5mm_P0.65mm","C36365","SN74AHCT125PWR","1",""
 "U6","W25Q128JVS","Package_SO:SOIC-8_5.3x5.3mm_P1.27mm","C97521","W25Q128JVSIQ","1",""
 "Y1","12MHz","Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm","C20625731","ABM8-272-T3","1",""

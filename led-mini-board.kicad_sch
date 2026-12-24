@@ -25041,7 +25041,7 @@
 				)
 			)
 		)
-		(property "Description" "Raspberry Pi RM2 (CYW43439 WiFi + Bluetooth). Not at LCSC: buy and hand-solder"
+		(property "Description" "Raspberry Pi RM2 (CYW43439 WiFi + Bluetooth), LCSC C49451547"
 			(at 431.8 251.46 0)
 			(hide yes)
 			(show_name no)
