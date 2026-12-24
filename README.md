@@ -118,8 +118,8 @@ VIN runs down both long edges as wide copper to the PTCs, with solid ground on t
 - `led-mini-board.kicad_sym`, `led-mini-board.pretty/` - the RM2 symbol and footprint (from
   rp2350b-rm2-reference), the 74AHCT125 symbol, and the RP2350 regulator inductor footprint
   (from Raspberry Pi's reference design)
-- `tools/build_schematic.py` - wrote the first version of the schematic. Edit in KiCad from now
-  on; re-running it overwrites the schematic.
+- `tools/build_schematic.py` - generates the schematic. It is the source: make changes there and
+  regenerate (hand edits in KiCad get overwritten).
 - `firmware/boards/led_mini_board.h` - pico-sdk board header
 - `docs/` - schematic PDF and PNG, BOM
 

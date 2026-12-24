@@ -6,8 +6,8 @@ uses the Pico 2 W's pins (GPIO 23/24/25/29), so pico2_w firmware runs on it unch
 
     KICAD_SYMBOL_DIR=/usr/share/kicad/symbols python3 tools/build_schematic.py [outdir]
 
-This writes the first version of the schematic. Once it has been edited in KiCad, edit it
-there; re-running this overwrites the files.
+This script is the source of the schematic: change it here and regenerate. Re-running it
+overwrites the .kicad_sch, so hand edits made in KiCad are lost.
 """
 import sys, os, copy, math, uuid as _uuid
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
