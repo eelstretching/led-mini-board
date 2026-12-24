@@ -20,7 +20,6 @@
 "J7","STEMMA QT","Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal","C160404","SM04B-SRSS-TB(LF)(SN)","1",""
 "J8","SPARE","Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical","","","1","DNP"
 "J9","SWD","Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical","","","1","DNP"
-"J10","SCREW IN","Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal","C3697","WJ2EDGRC-5.08-02P-14-00A","1","DNP"
 "L1","3.9u","Inductor_SMD:L_Sunlord_SWPA4030S","C96899","SWPA4030S3R9MT","1",""
 "L2","3.3u","led-mini-board:abracon_aota-b201610s3r3-101-t","C42411119","AOTA-B201610S3R3-101-T","1",""
 "R1","100k","Resistor_SMD:R_0402_1005Metric","C25741","0402WGF1003TCE","1",""

@@ -21,7 +21,7 @@ Status: **schematic done (ERC clean), waiting for review before layout.** No PCB
 | MCU | RP2350A (QFN-60), 16 MB W25Q128JV flash, 12 MHz crystal, the RP2350's own 1.1 V regulator (3.3 uH Abracon inductor, as Raspberry Pi specifies) |
 | Radio | RM2 (CYW43439 WiFi + Bluetooth), LCSC C49451547 |
 | USB | USB-C (HRO TYPE-C-31-M-12, the processor board's), 5.1k CC pull-downs, 27R series on D+/D- |
-| Power in | 5.5 x 2.1 mm barrel jack (centre positive) for a stock wall supply; footprint for a screw terminal beside it, not fitted |
+| Power in | 5.5 x 2.1 mm barrel jack (centre positive) for a stock wall supply |
 | Outputs | 4 x 3-pin pluggable terminal blocks: V+, DATA, GND |
 | Level shifter | 74AHCT125 on 5 V, fed by GPIO0-3, 33R series per output |
 | Protection | 3.3 A PTC per output, SMBJ15A TVS on the input, Schottky diodes keeping USB and VIN apart |
@@ -51,9 +51,7 @@ the extra flash (OTA, for example).
 ## Power
 
 One input, **5 V or 12 V** (4.5-15 V): **J1, a 5.5 x 2.1 mm barrel jack** (centre positive, the
-standard for wall supplies), so a stock 5 V or 12 V brick plugs straight in. **J10** is a footprint
-for a 5.08 mm pluggable terminal block wired in parallel, not fitted, for the day a prop needs a
-big supply and 14 AWG. Use one or the other, not both.
+standard for wall supplies), so a stock 5 V or 12 V brick plugs straight in.
 
 - **The strips get VIN directly.** Each output's V+ is VIN through its own 3.3 A PTC fuse, so 5 V
   pixels need a 5 V supply and 12 V pixels a 12 V one. Nothing on the board converts it.
@@ -74,7 +72,7 @@ big supply and 14 AWG. Use one or the other, not both.
 - **3.3 A per output** (the PTC's hold current; it trips at about twice that and resets when it
   cools). The 3.81 mm terminal blocks are rated 8 A.
 - **8 A for the whole board** through the barrel jack (CUI PJ-063AH, rated 24 V 8 A); in practice
-  the wall supply's rating is the limit. Fit J10 instead for up to 10 A.
+  the wall supply's rating is the limit.
 
 What that means in pixels: a 5 V WS2812-type pixel draws up to about 60 mA at full white, so one
 output carries about 55 pixels at full white, or 550 at a tenth of that. A typical 5 V 4 A wall
@@ -94,7 +92,6 @@ plug comes off so a prop can be unplugged from its board.
 | Ref | What | Header (on the board) | Plug (on the wire) |
 |---|---|---|---|
 | J1 | Power in: barrel jack, centre = +V | CUI PJ-063AH (LCSC C22434582), 5.5 x 2.1 mm | any 5.5 x 2.1 mm wall supply |
-| J10 | Power in, not fitted: 1 = +V, 2 = GND | KANGNEX WJ2EDGRC-5.08-02P (LCSC C3697) | WJ2EDGK-5.08-02P (C71370), 14 AWG |
 | J3-J6 | OUT1-OUT4: 1 = V+, 2 = DATA, 3 = GND | KANGNEX WJ15EDGRC-3.81-03P (C8406) | WJ15EDGK-3.81-03P (C8413), 16-26 AWG |
 | J2 | USB-C | HRO TYPE-C-31-M-12 (C165948) | |
 | J7 | STEMMA QT / Qwiic: GND, 3V3, SDA, SCL | JST SM04B-SRSS-TB (C160404) | ready-made Qwiic cables |
