@@ -93,7 +93,7 @@ plug comes off so a prop can be unplugged from its board.
 
 | Ref | What | Header (on the board) | Plug (on the wire) |
 |---|---|---|---|
-| J1 | Power in: barrel jack, centre = +V | CUI PJ-063AH (LCSC C2928097), 5.5 x 2.1 mm | any 5.5 x 2.1 mm wall supply |
+| J1 | Power in: barrel jack, centre = +V | CUI PJ-063AH (LCSC C22434582), 5.5 x 2.1 mm | any 5.5 x 2.1 mm wall supply |
 | J10 | Power in, not fitted: 1 = +V, 2 = GND | KANGNEX WJ2EDGRC-5.08-02P (LCSC C3697) | WJ2EDGK-5.08-02P (C71370), 14 AWG |
 | J3-J6 | OUT1-OUT4: 1 = V+, 2 = DATA, 3 = GND | KANGNEX WJ15EDGRC-3.81-03P (C8406) | WJ15EDGK-3.81-03P (C8413), 16-26 AWG |
 | J2 | USB-C | HRO TYPE-C-31-M-12 (C165948) | |

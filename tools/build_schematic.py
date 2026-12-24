@@ -321,7 +321,7 @@ J1 = sh.symbol('Connector:Screw_Terminal_01x02', SYM['Connector:Screw_Terminal_0
 # VIN rail along y = Y0+15.24
 vy = J1[1][1]
 BJ = sh.symbol('Connector:Barrel_Jack', SYM['Connector:Barrel_Jack'], 'J1', 'POWER IN', (X0 - 2.54, vy + 22.86),
-               fields=part('PJ-063AH', 'C2928097', 'CUI Devices',
+               fields=part('PJ-063AH', 'C22434582', 'CUI Devices',
                            'Power in: 5.5 x 2.1 mm barrel jack, centre positive, 24 V 8 A, through hole: '
                            'takes a stock 5 V or 12 V wall supply',
                            'Connector_BarrelJack:BarrelJack_CUI_PJ-063AH_Horizontal'),
