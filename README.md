@@ -1,2 +1,124 @@
 # led-mini-board
-An RP2350 board meant for small LED installations, up to four strands.
+
+An RP2350 board meant for small LED installations, up to four strands: Lisa's glass trees, the
+model houses, anything indoors that's too small for a processor board and an output board.
+
+It's a board of its own, not a Pico carrier: USB-C for programming and serial, an RM2 radio, four
+3-wire LED outputs, and one power input that feeds the strips directly, so it drives **5 V or 12 V
+pixels**, whichever supply you plug in. The radio is wired exactly like a Pico 2 W's, so firmware
+built for `pico2_w` runs on it unchanged.
+
+Status: **schematic done (ERC clean), waiting for review before layout.** No PCB yet.
+
+![Schematic](docs/schematic.png)
+
+[Schematic PDF](docs/schematic.pdf) · [BOM](docs/bom.csv)
+
+## What's on it
+
+| Block | Parts |
+|---|---|
+| MCU | RP2350A (QFN-60), 16 MB W25Q128JV flash, 12 MHz crystal, the RP2350's own 1.1 V regulator (3.3 uH Abracon inductor, as Raspberry Pi specifies) |
+| Radio | RM2 (CYW43439 WiFi + Bluetooth), LCSC C49451547 |
+| USB | USB-C (HRO TYPE-C-31-M-12, the processor board's), 5.1k CC pull-downs, 27R series on D+/D- |
+| Power in | 5.5 x 2.1 mm barrel jack (centre positive) for a stock wall supply |
+| Outputs | 4 x 3-pin pluggable terminal blocks: V+, DATA, GND |
+| Level shifter | 74AHCT125 on 5 V, fed by GPIO0-3, 33R series per output |
+| Protection | 3.3 A PTC per output, SMBJ15A TVS on the input, Schottky diodes keeping USB and VIN apart |
+| Extras | STEMMA QT / Qwiic socket (I2C0), VIN sense on ADC0, BOOT and RUN buttons, power LED, radio LED, spare-pin and SWD footprints (not fitted) |
+
+## Pin map
+
+| GPIO | Use |
+|---|---|
+| 0-3 | LED outputs OUT1-OUT4, through the 74AHCT125 (one run of four pins: one PIO state machine) |
+| 4, 5 | I2C0 SDA, SCL: the STEMMA QT socket J7, 10k pull-ups |
+| 6, 7 | spare, on J8 |
+| 8, 9 | spare, on J8 (UART1 TX, RX: the board header's default UART) |
+| 10-22 | not connected |
+| 23 | RM2 WL_ON + BT_ON |
+| 24 | RM2 gSPI DATA (DO through 470R, IRQ through 10k) |
+| 25 | RM2 gSPI CS |
+| 26 | VIN sense: VIN x 22k / 122k (15 V reads 2.7 V) |
+| 27, 28 | spare, on J8 (ADC1, ADC2) |
+| 29 | RM2 gSPI CLK |
+
+GPIO 23/24/25/29 and the LED on the radio's WL_GPIO0 are the Pico 2 W's, which is why `pico2_w`
+builds just work. `firmware/boards/led_mini_board.h` is that board with 16 MB of flash, the UART
+moved off GPIO0/1 and a few names for this board's pins; use it once there's firmware that needs
+the extra flash (OTA, for example).
+
+## Power
+
+One input, **5 V or 12 V** (4.5-15 V): **J1, a 5.5 x 2.1 mm barrel jack** (centre positive, the
+standard for wall supplies), so a stock 5 V or 12 V brick plugs straight in.
+
+- **The strips get VIN directly.** Each output's V+ is VIN through its own 3.3 A PTC fuse, so 5 V
+  pixels need a 5 V supply and 12 V pixels a 12 V one. Nothing on the board converts it.
+- **The logic runs from VIN or USB**, whichever is there. Each comes in through its own B5819W
+  Schottky onto VLOG, so a 12 V supply can never reach the USB port, and USB never feeds the
+  strips. With USB alone the board programs and runs (radio included), but the outputs have no
+  power: plug in the LED supply for that.
+- **3.3 V** comes from an AP63203 buck (3.8-32 V in, 2 A). It runs close to 100% duty, so it
+  still makes 3.3 V from USB's 5 V minus a diode, about 4.5 V. That's why it's a buck straight to
+  3.3 V, not a 5 V buck: a 5 V buck would have nothing to work with on a 5 V supply.
+- **5 V for the level shifter** comes from an HT7550 LDO (30 V in, 100 mV dropout). On a 12 V
+  supply it gives 5 V; on a 5 V supply it gives about 4.6 V, which is still a solid "high" for 5 V
+  pixels (they need 3.5 V). The shifter draws a few mA, so the LDO stays cool even at 12 V.
+- A 220 uF bulk capacitor and the TVS sit at the input.
+
+### Current limits (to print on the silkscreen)
+
+- **3.3 A per output** (the PTC's hold current; it trips at about twice that and resets when it
+  cools). The 3.81 mm terminal blocks are rated 8 A.
+- **8 A for the whole board** through the barrel jack (CUI PJ-063AH, rated 24 V 8 A); in practice
+  the wall supply's rating is the limit.
+
+What that means in pixels: a 5 V WS2812-type pixel draws up to about 60 mA at full white, so one
+output carries about 55 pixels at full white, or 550 at a tenth of that. A typical 5 V 4 A wall
+supply runs a glass tree or a model house with lots of room to spare; at the board's 8 A, 2,000
+pixels average 4 mA each, about 7% of full white. A white-heavy scene at full brightness on 2,000
+pixels would want 120 A, which no small board carries, so keep a brightness cap in firmware sized
+to the supply. 12 V strips draw about a third of the current for the same light.
+
+A reversed supply shorts through the TVS into the supply's own current limit; the logic is
+protected by its diodes. The strips themselves won't like a reversed supply, so keyed plugs help.
+
+## Connectors
+
+Power comes in on a barrel jack. The LED wiring is screw-down pluggable terminal blocks: no crimp tool, takes ferrules, and the
+plug comes off so a prop can be unplugged from its board.
+
+| Ref | What | Header (on the board) | Plug (on the wire) |
+|---|---|---|---|
+| J1 | Power in: barrel jack, centre = +V | CUI PJ-063AH (LCSC C22434582), 5.5 x 2.1 mm | any 5.5 x 2.1 mm wall supply |
+| J3-J6 | OUT1-OUT4: 1 = V+, 2 = DATA, 3 = GND | KANGNEX WJ15EDGRC-3.81-03P (C8406) | WJ15EDGK-3.81-03P (C8413), 16-26 AWG |
+| J2 | USB-C | HRO TYPE-C-31-M-12 (C165948) | |
+| J7 | STEMMA QT / Qwiic: GND, 3V3, SDA, SCL | JST SM04B-SRSS-TB (C160404) | ready-made Qwiic cables |
+| J8 | Spare (not fitted): GND, 3V3, GP6, GP7, GP8, GP9, GP27, GP28 | 1x8 2.54 mm | |
+| J9 | SWD (not fitted): SWCLK, GND, SWDIO | 1x3 2.54 mm, Pico order | |
+
+## Planned layout
+
+From one end to the other, roughly 40 x 70 mm, two layers, everything on top for JLC assembly:
+
+1. USB-C, the barrel jack and the input protection, with the 3.3 V buck and the 5 V LDO behind them.
+2. The RP2350A, flash and crystal in the middle, with the 74AHCT125 just off to one side so the USB
+   pair gets a short, straight run. Two outputs (with their PTCs) along each long edge.
+3. The RM2 at the far end, its antenna hanging over the board edge with no copper under it.
+
+VIN runs down both long edges as wide copper to the PTCs, with solid ground on the bottom layer.
+
+## Files
+
+- `led-mini-board.kicad_sch` - the schematic (KiCad 10)
+- `led-mini-board.kicad_sym`, `led-mini-board.pretty/` - the RM2 symbol and footprint (from
+  rp2350b-rm2-reference), the 74AHCT125 symbol, and the RP2350 regulator inductor footprint
+  (from Raspberry Pi's reference design)
+- `tools/build_schematic.py` - generates the schematic. It is the source: make changes there and
+  regenerate (hand edits in KiCad get overwritten).
+- `firmware/boards/led_mini_board.h` - pico-sdk board header
+- `docs/` - schematic PDF and PNG, BOM
+
+To regenerate: `KICAD_SYMBOL_DIR=/usr/share/kicad/symbols python3 tools/build_schematic.py`, then
+`kicad-cli sch erc led-mini-board.kicad_sch`.
