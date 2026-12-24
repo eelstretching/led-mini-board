@@ -5,3 +5,4 @@ fp-info-cache
 _autosave-*
 *.lck
 build*/
+__pycache__/
