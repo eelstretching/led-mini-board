@@ -98,6 +98,23 @@ plug comes off so a prop can be unplugged from its board.
 | J8 | Spare (not fitted): GND, 3V3, GP6, GP7, GP8, GP9, GP27, GP28 | 1x8 2.54 mm | |
 | J9 | SWD (not fitted): SWCLK, GND, SWDIO | 1x3 2.54 mm, Pico order | |
 
+## JLCPCB parts: basic first
+
+Every part is a JLCPCB basic or preferred part where one does the job (no extended-part fee,
+always loaded), checked against [CDFER/JLCPCB-Kicad-Library](https://github.com/CDFER/JLCPCB-Kicad-Library)
+on 2026-12-26. These 14 lines stay extended, because the basic/preferred list has nothing that fits:
+
+| Part | Why it stays extended |
+|---|---|
+| RP2350A, RM2 | the only source |
+| AP63203 3.3 V buck | no basic buck runs from USB's 5 V (3.8 V min) up to 24 V; the basic ones need 5.5-6 V in |
+| 3.9 uH buck inductor, RP2350 VREG inductor | the basic list has no power inductors (signal parts only, 50 mA max); the VREG one is Raspberry Pi's part |
+| 220 uF bulk cap | no electrolytics on the basic list |
+| 2920 PTCs | no resettable fuses on the basic list |
+| SN74AHCT125 | no basic 5 V buffer with 3.3 V-friendly inputs; SN74LVC4245A (preferred, 24 pins, 8 channels) would work if we want one fewer extended part |
+| ABM8-272-T3 crystal, 27R USB resistors | Raspberry Pi's tested values; the basic X322512MSB4SI (C9002, 20 pF load) and 22R would save two fees but leave Pi's reference core |
+| Barrel jack, USB-C, output headers, Qwiic socket | the basic list has no connectors at all (only two tactile buttons) |
+
 ## Planned layout
 
 From one end to the other, roughly 40 x 70 mm, two layers, everything on top for JLC assembly:

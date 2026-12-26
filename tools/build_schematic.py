@@ -244,7 +244,8 @@ R0402 = 'Resistor_SMD:R_0402_1005Metric'
 C0402 = 'Capacitor_SMD:C_0402_1005Metric'
 C0603 = 'Capacitor_SMD:C_0603_1608Metric'
 C0805 = 'Capacitor_SMD:C_0805_2012Metric'
-# Passives: the parts JLCPCB has already assembled on led-processor-board where possible.
+# Passives: JLCPCB basic/preferred parts (CDFER/JLCPCB-Kicad-Library list), except the 27R USB pair,
+# which stays at Raspberry Pi's value.
 P = {
     '27': part('0402WGF270JTCE', 'C25100', 'UNI-ROYAL', 'Resistor, 27, 1%, 0402 (USB series)', R0402),
     '33': part('0402WGF330JTCE', 'C25105', 'UNI-ROYAL', 'Resistor, 33, 5%, 0402', R0402),
@@ -330,7 +331,7 @@ sh.wire(J1[2], (X0 + 10.16, J1[2][1]), (X0 + 10.16, J1[2][1] + 7.62)); gnd(sh, (
 flag(sh, (X0 + 7.62, J1[2][1] + 5.08)); sh.wire((X0 + 7.62, J1[2][1] + 5.08), (X0 + 10.16, J1[2][1] + 5.08))
 sh.junction((X0 + 10.16, J1[2][1] + 5.08))
 D = sh.symbol('Device:D_Zener', SYM['Device:D_Zener'], nxt('D'), 'SMBJ15A', (X0 + 25.4, vy + 7.62), rot=270,
-              fields=part('SMBJ15A', 'C83846', 'Littelfuse',
+              fields=part('SMBJ15A', 'C19077569', 'hongjiacheng',
                           'TVS, 15 V standoff, 600 W, SMB: clamps spikes on VIN; a reversed supply shorts '
                           'through it into the supply\'s own current limit', 'Diode_SMD:D_SMB'),
               ref_at=(X0 + 27.94, vy + 6.35), val_at=(X0 + 27.94, vy + 8.89))
@@ -448,12 +449,12 @@ flag(sh, (LX + 73.66, swy))
 sh.wire(U2[1], (LX + 58.42, U2[1][1]), (LX + 58.42, U2[1][1] + 5.08))
 p3v3(sh, (LX + 58.42, U2[1][1] + 5.08), (0, 1))
 # 5 V LDO for the shifter
-U3 = sh.symbol('Regulator_Linear:HT75xx-1-SOT89', SYM['Regulator_Linear:HT75xx-1-SOT89'], 'U3', 'HT7550S',
+U3 = sh.symbol('Regulator_Linear:HT75xx-1-SOT89', SYM['Regulator_Linear:HT75xx-1-SOT89'], 'U3', 'HT7550-1',
                (LX + 38.1, vly + 25.4),
-               fields=part('HT7550S', 'C347217', 'UMW',
-                           '5 V LDO, 30 V in, 100 mV dropout, SOT-23 (1 GND, 2 VIN, 3 VOUT): the shifter\'s 5 V. '
+               fields=part('HT7550-1', 'C16106', 'Holtek',
+                           '5 V LDO, 30 V in, 100 mV dropout, SOT-89 (1 GND, 2 VIN + tab, 3 VOUT): the shifter\'s 5 V. '
                            'On a 5 V supply it gives about 4.6 V, still a solid high for 5 V pixels',
-                           'Package_TO_SOT_SMD:SOT-23'),
+                           'Package_TO_SOT_SMD:SOT-89-3'),
                ref_at=(LX + 33.02, vly + 19.05), val_at=(LX + 40.64, vly + 19.05))
 stub(sh, U3, 2, 'VLOG', 5.08); gnd(sh, U3[1])
 oy5 = U3[3][1]
@@ -537,14 +538,14 @@ decap(sh, '100n', FX + 17.78, FY - 10.16)
 vres(sh, '10k', FX - 33.02, FY - 20.32, '+3V3', 'QSPI_SS')
 # BOOTSEL
 sw = sh.symbol('Switch:SW_Push', SYM['Switch:SW_Push'], 'SW1', 'BOOT', (FX - 12.7, FY + 25.4),
-               fields=part('TS-1088R-02526', 'C455281', 'XKB Connection',
+               fields=part('TS-1088-AR02016', 'C720477', 'XUNPU',
                            'Tactile switch, SMD: hold while plugging in USB (or tapping RUN) for the UF2 drive',
                            'Button_Switch_SMD:SW_SPST_TS-1088-xR025'),
                ref_at=(FX - 12.7, FY + 21.59), val_at=(FX - 12.7, FY + 29.21))
 rb = R(sh, '1k', (FX - 25.4, FY + 25.4), rot=90, ref_at=(FX - 25.4, FY + 22.86), val_at=(FX - 25.4, FY + 27.94))
 stub(sh, rb, 1, 'QSPI_SS'); sh.wire(rb[2], sw[1]); stub(sh, sw, 2, 'GND')
 sw2 = sh.symbol('Switch:SW_Push', SYM['Switch:SW_Push'], 'SW2', 'RUN', (FX - 12.7, FY + 38.1),
-                fields=part('TS-1088R-02526', 'C455281', 'XKB Connection', 'Tactile switch, SMD: reset (RUN low)',
+                fields=part('TS-1088-AR02016', 'C720477', 'XUNPU', 'Tactile switch, SMD: reset (RUN low)',
                             'Button_Switch_SMD:SW_SPST_TS-1088-xR025'),
                 ref_at=(FX - 12.7, FY + 34.29), val_at=(FX - 12.7, FY + 41.91))
 stub(sh, sw2, 1, 'RUN', 7.62); stub(sh, sw2, 2, 'GND')
@@ -594,12 +595,12 @@ r10 = R(sh, '10k', (RX - 20.32, U4['10'][1]), rot=90, ref_at=(RX - 22.86, U4['10
         val_at=(RX - 17.78, U4['10'][1] + 2.54))
 sh.wire(r10[2], U4['10']); stub(sh, r10, 1, 'WL_DATA')
 # WL_GPIO0 LED
-rl = R(sh, '1k', (RX + 20.32, U4['8'][1]), rot=90, ref_at=(RX + 20.32, U4['8'][1] - 2.54),
+rl = R(sh, '470', (RX + 20.32, U4['8'][1]), rot=90, ref_at=(RX + 20.32, U4['8'][1] - 2.54),
        val_at=(RX + 20.32, U4['8'][1] + 2.54))
 sh.wire(U4['8'], rl[1])
 dl = sh.symbol('Device:LED', SYM['Device:LED'], nxt('D'), 'Green', (RX + 30.48, U4['8'][1]), rot=180,
-               fields=part('KT-0603YG', 'C2289', 'Hubei KENTO', 'Status LED on RM2 WL_GPIO0 (the Pico 2 W LED pin)',
-                           'LED_SMD:LED_0603_1608Metric'),
+               fields=part('KT-0805G', 'C2297', 'Hubei KENTO', 'Status LED on RM2 WL_GPIO0 (the Pico 2 W LED pin), green, 0805',
+                           'LED_SMD:LED_0805_2012Metric'),
                ref_at=(RX + 30.48, U4['8'][1] - 5.08), val_at=(RX + 30.48, U4['8'][1] - 2.54))
 sh.wire(rl[2], dl[2]); stub(sh, dl, 1, 'GND')
 for i, v in enumerate(['10u', '100n', '100n']):
@@ -682,8 +683,8 @@ sh.text('1 GND\n2 3V3\n3 GP6\n4 GP7\n5 GP8 / UART1 TX\n6 GP9 / UART1 RX\n7 GP27 
         (HX + 83.82, HY + 33.02))
 rpw = R(sh, '1k', (HX + 116.84, HY + 12.7), ref_at=(HX + 118.745, HY + 11.43), val_at=(HX + 118.745, HY + 13.97))
 p3v3(sh, rpw[1])
-dpw = sh.symbol('Device:LED', SYM['Device:LED'], nxt('D'), 'Green', (HX + 116.84, HY + 21.59), rot=90,
-                fields=part('KT-0603YG', 'C2289', 'Hubei KENTO', '+3V3 present (green LED, 0603)',
+dpw = sh.symbol('Device:LED', SYM['Device:LED'], nxt('D'), 'Red', (HX + 116.84, HY + 21.59), rot=90,
+                fields=part('KT-0603R', 'C2286', 'Hubei KENTO', '+3V3 present (red LED, 0603)',
                             'LED_SMD:LED_0603_1608Metric'),
                 ref_at=(HX + 120.65, HY + 20.32), val_at=(HX + 120.65, HY + 22.86))
 sh.wire(rpw[2], dpw[2]); gnd(sh, dpw[1])

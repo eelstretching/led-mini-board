@@ -7468,7 +7468,7 @@
 				)
 			)
 		)
-		(property "manufacturer" "Littelfuse"
+		(property "manufacturer" "hongjiacheng"
 			(at 50.8 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -7490,7 +7490,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C83846"
+		(property "LCSC" "C19077569"
 			(at 50.8 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -11681,7 +11681,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "HT7550S"
+		(property "Value" "HT7550-1"
 			(at 193.04 62.23 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11692,7 +11692,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-89-3"
 			(at 190.5 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -11714,7 +11714,7 @@
 				)
 			)
 		)
-		(property "Description" "5 V LDO, 30 V in, 100 mV dropout, SOT-23 (1 GND, 2 VIN, 3 VOUT): the shifter's 5 V. On a 5 V supply it gives about 4.6 V, still a solid high for 5 V pixels"
+		(property "Description" "5 V LDO, 30 V in, 100 mV dropout, SOT-89 (1 GND, 2 VIN + tab, 3 VOUT): the shifter's 5 V. On a 5 V supply it gives about 4.6 V, still a solid high for 5 V pixels"
 			(at 190.5 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -11725,7 +11725,7 @@
 				)
 			)
 		)
-		(property "manufacturer" "UMW"
+		(property "manufacturer" "Holtek"
 			(at 190.5 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -11736,7 +11736,7 @@
 				)
 			)
 		)
-		(property "manufacturer_pn" "HT7550S"
+		(property "manufacturer_pn" "HT7550-1"
 			(at 190.5 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -11747,7 +11747,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C347217"
+		(property "LCSC" "C16106"
 			(at 190.5 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -18987,7 +18987,7 @@
 				)
 			)
 		)
-		(property "manufacturer" "XKB Connection"
+		(property "manufacturer" "XUNPU"
 			(at 139.7 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -18998,7 +18998,7 @@
 				)
 			)
 		)
-		(property "manufacturer_pn" "TS-1088R-02526"
+		(property "manufacturer_pn" "TS-1088-AR02016"
 			(at 139.7 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -19009,7 +19009,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C455281"
+		(property "LCSC" "C720477"
 			(at 139.7 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -19331,7 +19331,7 @@
 				)
 			)
 		)
-		(property "manufacturer" "XKB Connection"
+		(property "manufacturer" "XUNPU"
 			(at 139.7 228.6 0)
 			(hide yes)
 			(show_name no)
@@ -19342,7 +19342,7 @@
 				)
 			)
 		)
-		(property "manufacturer_pn" "TS-1088R-02526"
+		(property "manufacturer_pn" "TS-1088-AR02016"
 			(at 139.7 228.6 0)
 			(hide yes)
 			(show_name no)
@@ -19353,7 +19353,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C455281"
+		(property "LCSC" "C720477"
 			(at 139.7 228.6 0)
 			(hide yes)
 			(show_name no)
@@ -21438,7 +21438,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "470"
 			(at 452.12 248.92 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21470,7 +21470,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, 1k, 1%, 0402"
+		(property "Description" "Resistor, 470, 1%, 0402"
 			(at 452.12 246.38 0)
 			(hide yes)
 			(show_name no)
@@ -21492,7 +21492,7 @@
 				)
 			)
 		)
-		(property "manufacturer_pn" "0402WGF1001TCE"
+		(property "manufacturer_pn" "0402WGF4700TCE"
 			(at 452.12 246.38 0)
 			(hide yes)
 			(show_name no)
@@ -21503,7 +21503,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C11702"
+		(property "LCSC" "C25117"
 			(at 452.12 246.38 0)
 			(hide yes)
 			(show_name no)
@@ -21572,7 +21572,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
 			(at 462.28 246.38 0)
 			(hide yes)
 			(show_name no)
@@ -21594,7 +21594,7 @@
 				)
 			)
 		)
-		(property "Description" "Status LED on RM2 WL_GPIO0 (the Pico 2 W LED pin)"
+		(property "Description" "Status LED on RM2 WL_GPIO0 (the Pico 2 W LED pin), green, 0805"
 			(at 462.28 246.38 0)
 			(hide yes)
 			(show_name no)
@@ -21616,7 +21616,7 @@
 				)
 			)
 		)
-		(property "manufacturer_pn" "KT-0603YG"
+		(property "manufacturer_pn" "KT-0805G"
 			(at 462.28 246.38 0)
 			(hide yes)
 			(show_name no)
@@ -21627,7 +21627,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2289"
+		(property "LCSC" "C2297"
 			(at 462.28 246.38 0)
 			(hide yes)
 			(show_name no)
@@ -27472,7 +27472,7 @@
 				)
 			)
 		)
-		(property "Value" "Green"
+		(property "Value" "Red"
 			(at 146.05 368.3 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27504,7 +27504,7 @@
 				)
 			)
 		)
-		(property "Description" "+3V3 present (green LED, 0603)"
+		(property "Description" "+3V3 present (red LED, 0603)"
 			(at 142.24 367.03 0)
 			(hide yes)
 			(show_name no)
@@ -27526,7 +27526,7 @@
 				)
 			)
 		)
-		(property "manufacturer_pn" "KT-0603YG"
+		(property "manufacturer_pn" "KT-0603R"
 			(at 142.24 367.03 0)
 			(hide yes)
 			(show_name no)
@@ -27537,7 +27537,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2289"
+		(property "LCSC" "C2286"
 			(at 142.24 367.03 0)
 			(hide yes)
 			(show_name no)
