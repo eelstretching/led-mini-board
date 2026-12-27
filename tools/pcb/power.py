@@ -58,3 +58,13 @@ for vx, vy in ((0, 0), (-0.9, -0.9), (0.9, -0.9), (-0.9, 0.9), (0.9, 0.9)):
     via('GND', ex + vx, ey + vy, 0.5, 0.3)
 p47 = pad('U1', 47)
 seg('GND', F, 0.2, p47, (p47[0] + 0.7, p47[1]), (ex - 1.2, ey - 1.2))
+
+# USB-C: the two VBUS pin pairs (A4/B9, A9/B4) tied on the bottom layer just behind the pads
+va, vb = pad('J2', 'A9'), pad('J2', 'A4')
+for x, y in (va, vb):
+    via('/VBUS', x, y + 1.05)
+seg('/VBUS', B, 0.4, (va[0], va[1] + 1.05), (vb[0], vb[1] + 1.05))
+
+# buck output: C7 and C6 3.3 V pads side by side, tied directly
+seg('+3V3', F, 0.5, pad('C7', 1), pad('C6', 1))
+

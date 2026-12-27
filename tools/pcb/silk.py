@@ -7,7 +7,7 @@ for ref, f in FP.items():
     f.Reference().SetTextThickness(pcbnew.FromMM(0.08))
 
 
-TOP_LABELS = []
+TOP_LABELS = [('BOOT', 3.4, 17.7, 0.8), ('RUN', 3.4, 26.6, 0.8)]
 
 
 def text(s, x, y, size=0.8, layer=pcbnew.F_SilkS, rot=0, bold=False):

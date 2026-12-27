@@ -158,7 +158,7 @@ for lib, name in [('Device', 'R'), ('Device', 'C'), ('Device', 'C_Polarized'), (
                   ('Device', 'D_Zener'), ('Device', 'LED'), ('Device', 'L'), ('Device', 'Polyfuse'),
                   ('Device', 'Crystal_GND24'),
                   ('power', 'GND'), ('power', '+3V3'), ('power', 'PWR_FLAG'),
-                  ('Connector_Generic', 'Conn_01x03'), ('Connector_Generic', 'Conn_01x08'),
+                  ('Connector_Generic', 'Conn_01x03'), ('Connector_Generic', 'Conn_01x04'),
                   ('Connector', 'Barrel_Jack'), ('Connector', 'Screw_Terminal_01x03'),
                   ('Connector', 'USB_C_Receptacle_USB2.0_16P'),
                   ('Connector_Generic_MountingPin', 'Conn_01x04_MountingPin'),
@@ -481,8 +481,9 @@ top = {'1': '+3V3', '6': '+1V1', '44': '+3V3', '46': 'VREG_AVDD', '48': 'VREG_LX
 for i, (n, net) in enumerate(sorted(top.items(), key=lambda kv: U1[kv[0]][0])):
     stub(sh, U1, n, net, 2.54 if i % 2 == 0 else 10.16)
 stub(sh, U1, '47', 'GND'); stub(sh, U1, '61', 'GND')
-GP_NET = {0: 'GP0', 1: 'GP1', 2: 'GP2', 3: 'GP3', 4: 'I2C_SDA', 5: 'I2C_SCL', 6: 'GP6', 7: 'GP7', 8: 'GP8',
-          9: 'GP9', 23: 'WL_ON', 24: 'WL_DATA', 25: 'WL_CS', 26: 'VIN_SENSE', 27: 'GP27', 28: 'GP28', 29: 'WL_CLK'}
+GP_NET = {0: 'GP0', 1: 'GP1', 2: 'GP2', 3: 'GP3', 4: 'I2C_SDA', 5: 'I2C_SCL', 8: 'GP8',
+          9: 'GP9', 23: 'WL_ON', 24: 'WL_DATA', 25: 'WL_CS', 26: 'VIN_SENSE', 29: 'WL_CLK'}
+# GP6, GP7, GP27, GP28 were on the spare header too; dropped 2026-12-27 so the layout routes at 52.5 x 54 mm
 gpin = {}
 for n, (x, y, a, nm, t) in U1.pins.items():
     if nm.startswith('GPIO'):
@@ -671,15 +672,14 @@ vres(sh, '10k', HX + 33.02, HY + 15.24, '+3V3', 'I2C_SDA')
 vres(sh, '10k', HX + 45.72, HY + 15.24, '+3V3', 'I2C_SCL')
 sh.text('I2C0 on GPIO4 SDA / GPIO5 SCL (Pico defaults), 10k pull-ups:\nan RTC, a display, the knob board.',
         (HX, HY + 35.56))
-J8 = sh.symbol('Connector_Generic:Conn_01x08', SYM['Connector_Generic:Conn_01x08'], 'J8', 'SPARE',
+J8 = sh.symbol('Connector_Generic:Conn_01x04', SYM['Connector_Generic:Conn_01x04'], 'J8', 'UART',
                (HX + 76.2, HY + 17.78), dnp=True,
-               fields=part('', '', '', 'Spare pins, 1x8 2.54 mm, not fitted: GND, 3V3, GP6, GP7, GP8 (UART1 TX), '
-                           'GP9 (UART1 RX), GP27 (ADC1), GP28 (ADC2)',
-                           'Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical'),
+               fields=part('', '', '', 'Spare UART, 1x4 2.54 mm, not fitted: GND, 3V3, GP8 (UART1 TX), GP9 (UART1 RX)',
+                           'Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical'),
                ref_at=(HX + 76.2, HY + 6.35), val_at=(HX + 76.2, HY + 31.75))
-for n, net in enumerate(['GND', '+3V3', 'GP6', 'GP7', 'GP8', 'GP9', 'GP27', 'GP28'], 1):
+for n, net in enumerate(['GND', '+3V3', 'GP8', 'GP9'], 1):
     stub(sh, J8, n, net, 5.08)
-sh.text('1 GND\n2 3V3\n3 GP6\n4 GP7\n5 GP8 / UART1 TX\n6 GP9 / UART1 RX\n7 GP27 / ADC1\n8 GP28 / ADC2',
+sh.text('1 GND\n2 3V3\n3 GP8 / UART1 TX\n4 GP9 / UART1 RX',
         (HX + 83.82, HY + 33.02))
 rpw = R(sh, '1k', (HX + 116.84, HY + 12.7), ref_at=(HX + 118.745, HY + 11.43), val_at=(HX + 118.745, HY + 13.97))
 p3v3(sh, rpw[1])

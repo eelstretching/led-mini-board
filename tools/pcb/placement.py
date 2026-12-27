@@ -19,7 +19,7 @@ place('U4', RMX, RMY, 0)                         # RM2, antenna at the top edge
 place('J1', 40.5, 12.3, 180)                     # barrel jack, opening up; centre pin (VIN) at the back
 
 # ---- RP2350
-MX, MY = RMX - 3.4, 24.5        # WL_CS (pin 37) right under the RM2's CS (pin 9)
+MX, MY = RMX - 3.4, 25.7        # WL_CS (pin 37) right under the RM2's CS (pin 9)
 place('U1', MX, MY, 90)         # radio pins up, QSPI/USB/VREG left, GP0-9 + I2C down, XTAL/SWD/RUN right
 # pins: top y MY-3.45, bottom MY+3.45, left x MX-3.45, right x MX+3.45 (0.4 mm pitch)
 
@@ -58,9 +58,9 @@ place('C19', 12.8, 22.3, 90)             # +1V1 100n
 place('C16', 11.6, 22.3, 90)             # pin 49 (VREG_VIN)
 place('C15', 10.4, 22.3, 90)             # pins 53/54
 place('U6', 11.0, MY + 2.5, 0)           # flash: right column (VCC, SD3, SCLK, SD0) faces QSPI pins 55-57
-place('C24', 11.0, 30.5, 0)
+place('C24', 11.0, 31.7, 0)
 place('R8', 16.45, 28.9, 90)             # QSPI_SS pull-up
-place('R9', 14.0, 30.5, 0)               # 1k to BOOT
+place('R9', 14.0, 31.7, 0)               # 1k to BOOT
 
 # under the USB socket: CC and USB series resistors, I2C pull-ups, VBUS diode, LEDs
 for i, r in enumerate(('R18', 'R19', 'R5', 'R3', 'R4', 'R6')):
@@ -87,7 +87,7 @@ place('C4', 48.6, 12.4, 0)               # input cap straight across VIN (pin 3)
 place('C5', 51.5, 9.1, 90)               # BST
 place('L1', 49.9, 15.8, 0)
 place('C6', 50.6, 19.3, 0)
-place('C7', 47.2, 19.3, 0)
+place('C7', 47.2, 19.3, 180)        # 3.3 V pad next to C6's
 place('D1', 50.0, 24.3, -90)             # TVS, cathode (VIN) at the top
 place('R2', 29.5, 22.6, 90)              # VIN sense divider
 place('C3', 30.6, 22.6, 90)
@@ -105,7 +105,7 @@ place('U3', 39.3, TOPZ - 2.6, 180)       # 5 V LDO for the shifter
 place('C8', 43.4, TOPZ - 2.2, 90)        # its output cap
 
 # ---- spare and SWD headers (not fitted), in a row above the PTC band
-place('J8', 8.0, TOPZ - 1.9, 90)
+place('J8', 8.0, TOPZ - 1.9, 90)          # spare UART (not fitted)
 place('J9', 29.8, TOPZ - 1.9, 90)
 
 rest = [r for r in sorted(FP) if r not in placed]

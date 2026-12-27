@@ -19,7 +19,7 @@
 "J5","OUT3","Connector_Phoenix_MC:PhoenixContact_MC_1,5_3-G-3.81_1x03_P3.81mm_Horizontal","C8406","WJ15EDGRC-3.81-03P-14-00A","1",""
 "J6","OUT4","Connector_Phoenix_MC:PhoenixContact_MC_1,5_3-G-3.81_1x03_P3.81mm_Horizontal","C8406","WJ15EDGRC-3.81-03P-14-00A","1",""
 "J7","STEMMA QT","Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal","C160404","SM04B-SRSS-TB(LF)(SN)","1",""
-"J8","SPARE","Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical","","","1","DNP"
+"J8","UART","Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical","","","1","DNP"
 "J9","SWD","Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical","","","1","DNP"
 "L1","3.9u","Inductor_SMD:L_Sunlord_SWPA4030S","C96899","SWPA4030S3R9MT","1",""
 "L2","3.3u","led-mini-board:abracon_aota-b201610s3r3-101-t","C42411119","AOTA-B201610S3R3-101-T","1",""

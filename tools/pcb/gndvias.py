@@ -31,6 +31,23 @@ holes = [(MM(f.GetPosition().x), MM(f.GetPosition().y)) for f in b.GetFootprints
          if f.GetReference().startswith('H')]
 
 
+# older ground stubs that start exactly on a pad's bounding-box corner can miss rounded copper:
+# pull such ends a little inside the pad
+for i in range(len(b.Tracks())):
+    t = b.Tracks()[i]
+    if t.GetClass() != 'PCB_TRACK' or t.GetNetname() != 'GND':
+        continue
+    for get, put in ((t.GetStart, t.SetStart), (t.GetEnd, t.SetEnd)):
+        q = get(); x, y = MM(q.x), MM(q.y)
+        for x0, y0, x1, y1, net, ref, num, onf, onb in pads:
+            if net == 'GND' and onf and x0 - 0.01 <= x <= x1 + 0.01 and y0 - 0.01 <= y <= y1 + 0.01:
+                ix, iy = min(0.15, (x1 - x0) / 4), min(0.15, (y1 - y0) / 4)
+                nx, ny = min(max(x, x0 + ix), x1 - ix), min(max(y, y0 + iy), y1 - iy)
+                if (nx, ny) != (x, y):
+                    put(pcbnew.VECTOR2I(FM(nx), FM(ny)))
+                break
+
+
 def dseg(px, py, x0, y0, x1, y1):
     dx, dy = x1 - x0, y1 - y0
     L = dx * dx + dy * dy
@@ -119,7 +136,9 @@ for x0, y0, x1, y1, net, ref, num, onf, onb in sorted(pads, key=lambda p: (p[5],
             vy = cy + math.sin(a) * (hy + ring)
             if not via_ok(vx, vy, (ref, num)):
                 continue
-            sx, sy = min(max(vx, x0), x1), min(max(vy, y0), y1)
+            # start a little inside the pad (rounded corners: a bare corner point can miss the copper)
+            ix, iy = min(0.15, hx / 2), min(0.15, hy / 2)
+            sx, sy = min(max(vx, x0 + ix), x1 - ix), min(max(vy, y0 + iy), y1 - iy)
             if not stub_ok((sx, sy), (vx, vy), (ref, num)):
                 continue
             d = math.hypot(vx - sx, vy - sy)
@@ -134,7 +153,8 @@ for x0, y0, x1, y1, net, ref, num, onf, onb in sorted(pads, key=lambda p: (p[5],
     _, vx, vy, sx, sy = [round(v, 3) for v in best]
     v = pcbnew.PCB_VIA(b)
     v.SetPosition(pcbnew.VECTOR2I(FM(vx), FM(vy)))
-    v.SetWidth(FM(0.6)); v.SetDrill(FM(0.3)); v.SetNet(GND)
+    v.SetViaType(pcbnew.VIATYPE_THROUGH); v.SetLayerPair(F, pcbnew.B_Cu)
+    v.SetWidth(F, FM(0.6)); v.SetDrill(FM(0.3)); v.SetNet(GND)
     b.Add(v)
     vias.append((vx, vy, VR, 'GND'))
     t = pcbnew.PCB_TRACK(b)

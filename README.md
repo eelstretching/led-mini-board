@@ -25,7 +25,7 @@ Status: **schematic done (ERC clean), waiting for review before layout.** No PCB
 | Outputs | 4 x 3-pin pluggable terminal blocks: V+, DATA, GND |
 | Level shifter | 74AHCT125 on 5 V, fed by GPIO0-3, 33R series per output |
 | Protection | 3.3 A PTC per output, SMBJ15A TVS on the input, Schottky diodes keeping USB and VIN apart |
-| Extras | STEMMA QT / Qwiic socket (I2C0), VIN sense on ADC0, BOOT and RUN buttons, power LED, radio LED, spare-pin and SWD footprints (not fitted) |
+| Extras | STEMMA QT / Qwiic socket (I2C0), VIN sense on ADC0, BOOT and RUN buttons, power LED, radio LED, spare-UART and SWD footprints (not fitted) |
 
 ## Pin map
 
@@ -33,14 +33,14 @@ Status: **schematic done (ERC clean), waiting for review before layout.** No PCB
 |---|---|
 | 0-3 | LED outputs OUT1-OUT4, through the 74AHCT125 (one run of four pins: one PIO state machine) |
 | 4, 5 | I2C0 SDA, SCL: the STEMMA QT socket J7, 10k pull-ups |
-| 6, 7 | spare, on J8 |
-| 8, 9 | spare, on J8 (UART1 TX, RX: the board header's default UART) |
+| 6, 7 | not connected |
+| 8, 9 | J8 spare UART (UART1 TX, RX: the board header's default UART) |
 | 10-22 | not connected |
 | 23 | RM2 WL_ON + BT_ON |
 | 24 | RM2 gSPI DATA (DO through 470R, IRQ through 10k) |
 | 25 | RM2 gSPI CS |
 | 26 | VIN sense: VIN x 22k / 122k (15 V reads 2.7 V) |
-| 27, 28 | spare, on J8 (ADC1, ADC2) |
+| 27, 28 | not connected |
 | 29 | RM2 gSPI CLK |
 
 GPIO 23/24/25/29 and the LED on the radio's WL_GPIO0 are the Pico 2 W's, which is why `pico2_w`
@@ -95,7 +95,7 @@ plug comes off so a prop can be unplugged from its board.
 | J3-J6 | OUT1-OUT4: 1 = V+, 2 = DATA, 3 = GND | KANGNEX WJ15EDGRC-3.81-03P (C8406) | WJ15EDGK-3.81-03P (C8413), 16-26 AWG |
 | J2 | USB-C | HRO TYPE-C-31-M-12 (C165948) | |
 | J7 | STEMMA QT / Qwiic: GND, 3V3, SDA, SCL | JST SM04B-SRSS-TB (C160404) | ready-made Qwiic cables |
-| J8 | Spare (not fitted): GND, 3V3, GP6, GP7, GP8, GP9, GP27, GP28 | 1x8 2.54 mm | |
+| J8 | Spare UART (not fitted): GND, 3V3, GP8 TX, GP9 RX | 1x4 2.54 mm | |
 | J9 | SWD (not fitted): SWCLK, GND, SWDIO | 1x3 2.54 mm, Pico order | |
 
 ## JLCPCB parts: basic first
@@ -141,7 +141,11 @@ FREEROUTING_JAR=~/freerouting-1.9.0.jar sh tools/pcb/make.sh /tmp/mini   # -> /t
 
 `build_pcb.py` places the parts (`placement.py`), draws the power copper by hand (`power.py`) and
 the silkscreen (`silk.py`); `gndvias.py` adds the ground vias, `route.sh` runs Freerouting on the
-signals, and `pours.py` pours and fills the ground. Change those scripts and rerun rather than
+signals, `finish.py` (a small maze router with rip-up) finishes what Freerouting leaves and clears
+rule violations, `pours.py` pours the ground with stitching vias, and `gndlink.py` ties in any
+piece of ground the pours left cut off. `make.sh` repeats the last four until nothing is left.
+Freerouting isn't deterministic, so each run comes out a little different; `finish.py` and
+`gndlink.py` need numpy and PIL in KiCad's python. Change those scripts and rerun rather than
 editing the board in KiCad.
 
 ## Files
