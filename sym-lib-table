@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "led-mini-board")(type "KiCad")(uri "${KIPRJMOD}/led-mini-board.kicad_sym")(options "")(descr "RM2 radio module, 74AHCT125"))
+)

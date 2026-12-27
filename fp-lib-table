@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "led-mini-board")(type "KiCad")(uri "${KIPRJMOD}/led-mini-board.pretty")(options "")(descr "RM2 and RP2350 VREG inductor footprints"))
+)
