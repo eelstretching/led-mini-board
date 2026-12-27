@@ -45,9 +45,9 @@ place('C25', MX + 5.4, MY + 5.8, 0)      # XIN load cap
 place('C12', MX + 4.85, MY + 2.4, 90)     # pin 20
 
 # bottom: decoupling
-place('C13', MX - 2.6, MY + 4.8, 0)      # pin 1
-place('C14', MX + 1.6, MY + 4.8, 0)      # pin 11
-place('C17', MX - 0.5, MY + 5.9, 0)      # spare 3V3
+place('C13', MX - 2.6, MY + 5.1, 0)      # pin 1
+place('C14', MX + 1.6, MY + 5.1, 0)      # pin 11
+place('C17', MX - 0.5, MY + 6.2, 0)      # spare 3V3
 
 # left: VREG (pins 46-50), 3V3 (49, 53/54), flash (QSPI 55-60)
 place('C23', 16.0, 19.9, 0)              # VREG_AVDD 4.7u
