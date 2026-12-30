@@ -44,6 +44,13 @@ for k in range(4):
         px, py = pad('J%d' % (k + 3), p)
         text(lab, px, py - 2.2, 1.0, BS, bold=True)
 text('strand + = input V', MM(jx) - OX, 18.0, 0.8, BS)
+# the two not-fitted headers: a label over each pin, the header's name above those
+for ref, name, labs in (('J8', 'UART', ('G', '3V3', 'TX', 'RX')), ('J9', 'SWD', ('CLK', 'G', 'DIO'))):
+    for p, lab in enumerate(labs, 1):
+        px, py = pad(ref, p)
+        text(lab, px, py - 1.9, 0.8, BS)
+    (x1, py), (x2, _) = pad(ref, 1), pad(ref, len(labs))
+    text(name, (x1 + x2) / 2, py - 3.5, 0.9, BS, bold=True)
 
 
 def logo(cx, cy, height, layer=pcbnew.B_SilkS):

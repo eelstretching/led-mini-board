@@ -20026,6 +20026,90 @@
 			)
 		)
 	)
+	(gr_text "G"
+		(at 108 133.78 0)
+		(layer "B.SilkS")
+		(uuid "d77c74a4-1da5-453f-b0e5-a142623db3f9")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "3V3"
+		(at 110.54 133.78 0)
+		(layer "B.SilkS")
+		(uuid "5ddd5c17-25dc-4d76-8fc2-cb5dce4115f0")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "TX"
+		(at 113.08 133.78 0)
+		(layer "B.SilkS")
+		(uuid "4a858089-7022-4e52-8d4a-91edf264cc3a")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "RX"
+		(at 115.62 133.78 0)
+		(layer "B.SilkS")
+		(uuid "29da4530-ad87-401a-88e6-ffbbbc14269a")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "CLK"
+		(at 129.8 133.78 0)
+		(layer "B.SilkS")
+		(uuid "222da44d-fb24-433f-8f22-abbc415c2723")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "G"
+		(at 132.34 133.78 0)
+		(layer "B.SilkS")
+		(uuid "a2a0bcb0-6070-4a4d-8db2-11ce360ae453")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "DIO"
+		(at 134.88 133.78 0)
+		(layer "B.SilkS")
+		(uuid "09ad7b15-9263-4a67-8d4e-8604a71c0980")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+			(justify mirror)
+		)
+	)
 	(gr_text "5.5 x 2.1 mm, centre +"
 		(at 140.5 116.4 0)
 		(layer "B.SilkS")
@@ -20058,6 +20142,30 @@
 			(font
 				(size 0.9 0.9)
 				(thickness 0.135)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "UART"
+		(at 111.81 132.18 0)
+		(layer "B.SilkS")
+		(uuid "904e3053-a3bd-4699-8d9d-df2bae18cf06")
+		(effects
+			(font
+				(size 0.9 0.9)
+				(thickness 0.18)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "SWD"
+		(at 132.34 132.18 0)
+		(layer "B.SilkS")
+		(uuid "62b5f964-0e0a-4869-abe4-94eadcd89b4f")
+		(effects
+			(font
+				(size 0.9 0.9)
+				(thickness 0.18)
 			)
 			(justify mirror)
 		)
