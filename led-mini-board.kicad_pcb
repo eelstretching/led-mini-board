@@ -20219,7 +20219,7 @@
 		)
 	)
 	(gr_text "OUT1"
-		(at 106.71 142.8 0)
+		(at 106.71 149.4 0)
 		(layer "B.SilkS")
 		(uuid "8e29fb9f-89b5-46ae-a940-4fda9f5911de")
 		(effects
@@ -20231,7 +20231,7 @@
 		)
 	)
 	(gr_text "OUT2"
-		(at 119.71 142.8 0)
+		(at 119.71 149.4 0)
 		(layer "B.SilkS")
 		(uuid "3f048fb7-a5ae-48ec-b143-f7fe5ec0db22")
 		(effects
@@ -20243,7 +20243,7 @@
 		)
 	)
 	(gr_text "OUT3"
-		(at 132.71 142.8 0)
+		(at 132.71 149.4 0)
 		(layer "B.SilkS")
 		(uuid "75efcba2-e85d-4ed8-b6c7-be64dbe2e6e3")
 		(effects
@@ -20255,7 +20255,7 @@
 		)
 	)
 	(gr_text "OUT4"
-		(at 145.71 142.8 0)
+		(at 145.71 149.4 0)
 		(layer "B.SilkS")
 		(uuid "d8faddff-b316-4d46-9675-e076d287f39c")
 		(effects

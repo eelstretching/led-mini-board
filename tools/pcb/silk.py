@@ -39,7 +39,7 @@ text('5.5 x 2.1 mm, centre +', MM(jx) - OX, 16.4, 0.8, BS)
 for k in range(4):
     hx, hy = pad('J%d' % (k + 3), 1)
     cx = hx + 3.81
-    text('OUT%d' % (k + 1), cx, hy - 3.2, 1.2, BS, bold=True)
+    text('OUT%d' % (k + 1), cx, hy + 3.4, 1.2, BS, bold=True)     # below the pins: clear of + D -
     for p, lab in ((1, '+'), (2, 'D'), (3, '-')):
         px, py = pad('J%d' % (k + 3), p)
         text(lab, px, py - 2.2, 1.0, BS, bold=True)
