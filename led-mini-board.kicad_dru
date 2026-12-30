@@ -1,0 +1,12 @@
+(version 1)
+
+# The four output headers sit side by side, 13 mm apart (0.2 mm between bodies); their stock
+# courtyards include a 0.5 mm margin, so they overlap on paper but not in metal.
+(rule "output headers side by side"
+  (constraint courtyard_clearance (min -1.2mm))
+  (condition "A.Reference == 'J3' || A.Reference == 'J4' || A.Reference == 'J5' || A.Reference == 'J6'"))
+
+# Mounting-hole courtyards are drawn for a big washer (7 mm); an M3 pan head is 5.5 mm.
+(rule "mounting holes"
+  (constraint courtyard_clearance (min -0.8mm))
+  (condition "A.Reference == 'H1' || A.Reference == 'H2' || A.Reference == 'H3' || A.Reference == 'H4'"))

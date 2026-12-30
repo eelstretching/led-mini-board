@@ -25,7 +25,7 @@ Status: **schematic done (ERC clean), waiting for review before layout.** No PCB
 | Outputs | 4 x 3-pin pluggable terminal blocks: V+, DATA, GND |
 | Level shifter | 74AHCT125 on 5 V, fed by GPIO0-3, 33R series per output |
 | Protection | 3.3 A PTC per output, SMBJ15A TVS on the input, Schottky diodes keeping USB and VIN apart |
-| Extras | STEMMA QT / Qwiic socket (I2C0), VIN sense on ADC0, BOOT and RUN buttons, power LED, radio LED, spare-pin and SWD footprints (not fitted) |
+| Extras | STEMMA QT / Qwiic socket (I2C0), VIN sense on ADC0, BOOT and RUN buttons, power LED, radio LED, spare-UART and SWD footprints (not fitted) |
 
 ## Pin map
 
@@ -33,14 +33,14 @@ Status: **schematic done (ERC clean), waiting for review before layout.** No PCB
 |---|---|
 | 0-3 | LED outputs OUT1-OUT4, through the 74AHCT125 (one run of four pins: one PIO state machine) |
 | 4, 5 | I2C0 SDA, SCL: the STEMMA QT socket J7, 10k pull-ups |
-| 6, 7 | spare, on J8 |
-| 8, 9 | spare, on J8 (UART1 TX, RX: the board header's default UART) |
+| 6, 7 | not connected |
+| 8, 9 | J8 spare UART (UART1 TX, RX: the board header's default UART) |
 | 10-22 | not connected |
 | 23 | RM2 WL_ON + BT_ON |
 | 24 | RM2 gSPI DATA (DO through 470R, IRQ through 10k) |
 | 25 | RM2 gSPI CS |
 | 26 | VIN sense: VIN x 22k / 122k (15 V reads 2.7 V) |
-| 27, 28 | spare, on J8 (ADC1, ADC2) |
+| 27, 28 | not connected |
 | 29 | RM2 gSPI CLK |
 
 GPIO 23/24/25/29 and the LED on the radio's WL_GPIO0 are the Pico 2 W's, which is why `pico2_w`
@@ -95,7 +95,7 @@ plug comes off so a prop can be unplugged from its board.
 | J3-J6 | OUT1-OUT4: 1 = V+, 2 = DATA, 3 = GND | KANGNEX WJ15EDGRC-3.81-03P (C8406) | WJ15EDGK-3.81-03P (C8413), 16-26 AWG |
 | J2 | USB-C | HRO TYPE-C-31-M-12 (C165948) | |
 | J7 | STEMMA QT / Qwiic: GND, 3V3, SDA, SCL | JST SM04B-SRSS-TB (C160404) | ready-made Qwiic cables |
-| J8 | Spare (not fitted): GND, 3V3, GP6, GP7, GP8, GP9, GP27, GP28 | 1x8 2.54 mm | |
+| J8 | Spare UART (not fitted): GND, 3V3, GP8 TX, GP9 RX | 1x4 2.54 mm | |
 | J9 | SWD (not fitted): SWCLK, GND, SWDIO | 1x3 2.54 mm, Pico order | |
 
 ## JLCPCB parts: basic first
@@ -115,16 +115,38 @@ on 2026-12-26. These 14 lines stay extended, because the basic/preferred list ha
 | ABM8-272-T3 crystal, 27R USB resistors | Raspberry Pi's tested values; the basic X322512MSB4SI (C9002, 20 pF load) and 22R would save two fees but leave Pi's reference core |
 | Barrel jack, USB-C, output headers, Qwiic socket | the basic list has no connectors at all (only two tactile buttons) |
 
-## Planned layout
+## Layout
 
-From one end to the other, roughly 40 x 70 mm, two layers, everything on top for JLC assembly:
+52.5 x 54 mm, two layers, every part on the top for JLC assembly. The width is set by the four
+3.81 mm output headers along the bottom edge (13 mm apart); everything else packs in above them:
 
-1. USB-C, the barrel jack and the input protection, with the 3.3 V buck and the 5 V LDO behind them.
-2. The RP2350A, flash and crystal in the middle, with the 74AHCT125 just off to one side so the USB
-   pair gets a short, straight run. Two outputs (with their PTCs) along each long edge.
-3. The RM2 at the far end, its antenna hanging over the board edge with no copper under it.
+- Top edge: USB-C (left), the RM2 with its antenna over a copper-free cut-out in the middle,
+  the barrel jack (right) with the 3.3 V buck beside it.
+- Middle: the RP2350A with its decoupling, crystal and the regulator inductor around it, flash on
+  the left, the 74AHCT125 and the 5 V LDO on the right. BOOT and RUN buttons and the Qwiic socket on
+  the left edge.
+- Bottom: a 3.3 A PTC above each output header. VIN comes from the jack on a wide top-layer track,
+  drops to a 3 mm bottom-layer rail that runs under all four PTCs, and each PTC feeds its header's
+  pin 1 straight down. Ground is poured on both layers, with a via next to every ground pad.
+- Signals are 0.127 mm (5 mil) with 0.127 mm clearance, inside JLC's standard 2-layer rules; power
+  nets are wider (see the net classes in `led-mini-board.kicad_pro`).
+- Bottom silkscreen: board name and revision in the antenna cut-out, the LED guy, the power input
+  and each output's `+ D -`.
 
-VIN runs down both long edges as wide copper to the PTCs, with solid ground on the bottom layer.
+The board is built by script, start to finish (KiCad 10 and Freerouting 1.9.0):
+
+```sh
+FREEROUTING_JAR=~/freerouting-1.9.0.jar sh tools/pcb/make.sh /tmp/mini   # -> /tmp/mini/led-mini-board.kicad_pcb, drc.rpt
+```
+
+`build_pcb.py` places the parts (`placement.py`), draws the power copper by hand (`power.py`) and
+the silkscreen (`silk.py`); `gndvias.py` adds the ground vias, `route.sh` runs Freerouting on the
+signals, `finish.py` (a small maze router with rip-up) finishes what Freerouting leaves and clears
+rule violations, `pours.py` pours the ground with stitching vias, and `gndlink.py` ties in any
+piece of ground the pours left cut off. `make.sh` repeats the last four until nothing is left.
+Freerouting isn't deterministic, so each run comes out a little different; `finish.py` and
+`gndlink.py` need numpy and PIL in KiCad's python. Change those scripts and rerun rather than
+editing the board in KiCad.
 
 ## Files
 
@@ -134,6 +156,7 @@ VIN runs down both long edges as wide copper to the PTCs, with solid ground on t
   (from Raspberry Pi's reference design)
 - `tools/build_schematic.py` - generates the schematic. It is the source: make changes there and
   regenerate (hand edits in KiCad get overwritten).
+- `led-mini-board.kicad_pcb` - the layout, generated by `tools/pcb/make.sh`
 - `firmware/boards/led_mini_board.h` - pico-sdk board header
 - `docs/` - schematic PDF and PNG, BOM
 
